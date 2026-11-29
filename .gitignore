@@ -78,3 +78,10 @@ target/
 
 frontend/src-tauri/binaries/
 .history/
+
+# dotcontext runtime state
+.context/plans/
+.context/cache/semantic/
+.context/runtime/
+.context/**/archive/
+

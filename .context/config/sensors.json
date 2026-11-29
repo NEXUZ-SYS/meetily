@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "generatedAt": "2026-07-22T19:25:25.621Z",
+  "source": "manual",
+  "stack": {
+    "primaryLanguage": "typescript",
+    "languages": [
+      "rust",
+      "javascript",
+      "python",
+      "typescript",
+      "swift",
+      "cpp",
+      "c"
+    ],
+    "frameworks": ["tauri", "next.js", "react"],
+    "buildTools": ["cargo", "pnpm", "next"],
+    "testFrameworks": ["cargo-test"],
+    "packageManager": "pnpm"
+  },
+  "notes": [
+    "Todos os comandos assumem cwd na raiz do repositorio.",
+    "O core Rust vive em frontend/src-tauri, por isso o uso de --manifest-path e --dir.",
+    "Os sensores build e test exigem o toolchain Rust (cargo). Se cargo nao estiver instalado, esses sensores falham por ambiente, nao por regressao do codigo.",
+    "Nao existe script 'test' no package.json nem runner JS declarado: cargo test e o unico sinal de teste real do projeto."
+  ],
+  "sensors": [
+    {
+      "id": "build",
+      "name": "Build",
+      "description": "Compila o core Rust/Tauri (crate app_lib) em frontend/src-tauri",
+      "severity": "critical",
+      "command": "cargo build --manifest-path frontend/src-tauri/Cargo.toml"
+    },
+    {
+      "id": "test",
+      "name": "Test",
+      "description": "Roda os testes inline #[cfg(test)] do core Rust (audio, whisper_engine, summary, onboarding)",
+      "severity": "critical",
+      "command": "cargo test --manifest-path frontend/src-tauri/Cargo.toml"
+    },
+    {
+      "id": "lint",
+      "name": "Lint",
+      "description": "ESLint via next lint sobre o frontend Next.js",
+      "severity": "warning",
+      "command": "pnpm --dir frontend run lint"
+    },
+    {
+      "id": "typecheck",
+      "name": "Typecheck",
+      "description": "Checagem de tipos TypeScript sem emitir arquivos",
+      "severity": "warning",
+      "command": "pnpm --dir frontend exec tsc --noEmit"
+    }
+  ]
+}
